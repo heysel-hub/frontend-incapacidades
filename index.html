@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Incapacidades médicas</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/Configuracion.js" defer></script>
+    <script src="js/Sesion.js" defer></script>
+    <script src="js/ClienteHttp.js" defer></script>
+    <script src="js/componentes/Dom.js" defer></script>
+    <script src="js/componentes/Mensaje.js" defer></script>
+    <script src="js/componentes/Formulario.js" defer></script>
+    <script src="js/api/AuthApi.js" defer></script>
+    <script src="js/paginas/PaginaLogin.js" defer></script>
+</head>
+
+<body class="pagina-login">
+    <section class="login-presentacion">
+        <div>
+            <span class="marca"><span class="marca-icono"></span>Corporate Solutions</span>
+            <h1>Gestión de incapacidades médicas</h1>
+            <p class="descripcion">Registra las incapacidades de cada empleado, sigue su estado y consulta el
+                historial completo de cada caso.</p>
+        </div>
+
+        <div class="hoja-ejemplo" aria-hidden="true">
+            <span class="dato-principal">Incapacidad por enfermedad general</span>
+            <span class="dato-secundario">1 jun 2026 a 5 jun 2026, 5 días</span>
+            <div class="hoja-pie">
+                <span class="tira-dias aprobada">
+                    <i class="dia"></i><i class="dia"></i><i class="dia"></i><i class="dia"></i><i class="dia"></i>
+                </span>
+                <span class="sello aprobada">Aprobada</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="login-acceso">
+        <form id="formulario" novalidate>
+            <h2>Iniciar sesión</h2>
+            <p class="descripcion">Entra con tu usuario o con tu correo.</p>
+
+            <div id="mensaje"></div>
+
+            <div class="campo">
+                <label for="usuario">Usuario o correo</label>
+                <input type="text" name="usuario" id="usuario" maxlength="150" autocomplete="username" autofocus>
+            </div>
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" name="contrasena" id="contrasena" maxlength="255"
+                    autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="boton">Iniciar sesión</button>
+        </form>
+    </main>
+</body>
+
+</html>

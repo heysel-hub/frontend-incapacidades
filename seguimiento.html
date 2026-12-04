@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento | Incapacidades médicas</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/Configuracion.js" defer></script>
+    <script src="js/Sesion.js" defer></script>
+    <script src="js/ClienteHttp.js" defer></script>
+    <script src="js/componentes/Dom.js" defer></script>
+    <script src="js/componentes/Formato.js" defer></script>
+    <script src="js/componentes/Estado.js" defer></script>
+    <script src="js/componentes/Mensaje.js" defer></script>
+    <script src="js/componentes/Formulario.js" defer></script>
+    <script src="js/api/AuthApi.js" defer></script>
+    <script src="js/api/EmpleadosApi.js" defer></script>
+    <script src="js/api/IncapacidadesApi.js" defer></script>
+    <script src="js/api/SeguimientosApi.js" defer></script>
+    <script src="js/Trazabilidad.js" defer></script>
+    <script src="js/componentes/Menu.js" defer></script>
+    <script src="js/paginas/PaginaSeguimiento.js" defer></script>
+</head>
+
+<body>
+    <header class="barra" id="barra"></header>
+
+    <main class="contenido">
+        <div class="encabezado-pagina">
+            <div>
+                <h1>Seguimiento</h1>
+                <p class="descripcion">Elige una incapacidad para ver su historial completo y registrar un nuevo
+                    seguimiento.</p>
+            </div>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <div class="campo selector-incapacidad">
+            <label for="incapacidad">Incapacidad</label>
+            <select id="incapacidad"></select>
+        </div>
+
+        <!-- Todo este bloque aparece cuando se elige una incapacidad -->
+        <div class="oculto" id="detalle">
+            <section class="tarjeta ficha" id="ficha"></section>
+
+            <div class="columnas seccion">
+                <section class="tarjeta">
+                    <h2 class="titulo-seccion">Historial</h2>
+                    <ol class="historial" id="historial"></ol>
+                </section>
+
+                <section class="tarjeta">
+                    <h2 class="titulo-seccion">Registrar seguimiento</h2>
+                    <form id="formulario" novalidate>
+                        <div class="campos">
+                            <div class="campo">
+                                <label for="fecha">Fecha</label>
+                                <input type="date" name="fecha" id="fecha">
+                            </div>
+                            <div class="campo">
+                                <label for="estado">Estado actualizado</label>
+                                <select name="estado" id="estado"></select>
+                            </div>
+                            <div class="campo completo">
+                                <label for="comentario">Comentario</label>
+                                <textarea name="comentario" id="comentario"></textarea>
+                            </div>
+                            <div class="campo completo">
+                                <label for="usuario_responsable">Usuario responsable</label>
+                                <input type="text" name="usuario_responsable" id="usuario_responsable" readonly>
+                            </div>
+                        </div>
+                        <p class="ayuda oculto" id="aviso-finalizada">Esta incapacidad está finalizada: ya no
+                            cambia de estado, pero todavía se le pueden agregar comentarios.</p>
+                        <div class="pie-formulario">
+                            <button type="submit" class="boton">Registrar seguimiento</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

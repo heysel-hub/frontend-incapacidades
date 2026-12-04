@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Incapacidades médicas</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/Configuracion.js" defer></script>
+    <script src="js/Sesion.js" defer></script>
+    <script src="js/ClienteHttp.js" defer></script>
+    <script src="js/componentes/Dom.js" defer></script>
+    <script src="js/componentes/Formato.js" defer></script>
+    <script src="js/componentes/Estado.js" defer></script>
+    <script src="js/componentes/Mensaje.js" defer></script>
+    <script src="js/api/AuthApi.js" defer></script>
+    <script src="js/api/EmpleadosApi.js" defer></script>
+    <script src="js/api/IncapacidadesApi.js" defer></script>
+    <script src="js/api/SeguimientosApi.js" defer></script>
+    <script src="js/componentes/Menu.js" defer></script>
+    <script src="js/paginas/PaginaInicio.js" defer></script>
+</head>
+
+<body>
+    <header class="barra" id="barra"></header>
+
+    <main class="contenido">
+        <div class="encabezado-pagina">
+            <div>
+                <h1 id="saludo">Inicio</h1>
+                <p class="descripcion" id="fecha-hoy"></p>
+            </div>
+            <a class="boton" href="formulario_incapacidad.html">Registrar incapacidad</a>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <section>
+            <h2 class="titulo-seccion">Incapacidades por estado</h2>
+            <div class="resumen-estados" id="resumen-estados"></div>
+            <p class="cifras" id="cifras"></p>
+        </section>
+
+        <div class="columnas seccion">
+            <section class="tarjeta">
+                <h2 class="titulo-seccion">Últimas incapacidades</h2>
+                <ul class="lista" id="ultimas-incapacidades"></ul>
+            </section>
+            <section class="tarjeta">
+                <h2 class="titulo-seccion">Últimos seguimientos</h2>
+                <ul class="lista" id="ultimos-seguimientos"></ul>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

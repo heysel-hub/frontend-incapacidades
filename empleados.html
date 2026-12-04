@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empleados | Incapacidades médicas</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/Configuracion.js" defer></script>
+    <script src="js/Sesion.js" defer></script>
+    <script src="js/ClienteHttp.js" defer></script>
+    <script src="js/componentes/Dom.js" defer></script>
+    <script src="js/componentes/Formato.js" defer></script>
+    <script src="js/componentes/Estado.js" defer></script>
+    <script src="js/componentes/Mensaje.js" defer></script>
+    <script src="js/componentes/Formulario.js" defer></script>
+    <script src="js/api/AuthApi.js" defer></script>
+    <script src="js/api/EmpleadosApi.js" defer></script>
+    <script src="js/componentes/Menu.js" defer></script>
+    <script src="js/paginas/PaginaEmpleados.js" defer></script>
+</head>
+
+<body>
+    <header class="barra" id="barra"></header>
+
+    <main class="contenido">
+        <div class="encabezado-pagina">
+            <div>
+                <h1>Empleados</h1>
+                <p class="descripcion">Consulta, registra y actualiza a las personas de la empresa.</p>
+            </div>
+            <a class="boton" href="formulario_empleado.html">Registrar empleado</a>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <form class="filtros" id="filtros" novalidate>
+            <div class="campo">
+                <label for="filtro-documento">Documento</label>
+                <input type="search" name="documento" id="filtro-documento" maxlength="30"
+                    placeholder="Todo o una parte">
+            </div>
+            <div class="campo">
+                <label for="filtro-area">Área</label>
+                <select name="area" id="filtro-area"></select>
+            </div>
+            <div class="campo">
+                <label for="filtro-estado">Estado</label>
+                <select name="estado" id="filtro-estado"></select>
+            </div>
+            <div class="filtros-botones">
+                <button type="submit" class="boton">Buscar</button>
+                <button type="button" class="boton secundario" id="limpiar">Limpiar</button>
+            </div>
+        </form>
+
+        <p class="conteo" id="conteo"></p>
+        <div class="tabla-contenedor" id="tabla-empleados"></div>
+    </main>
+</body>
+
+</html>

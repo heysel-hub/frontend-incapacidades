@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incapacidad | Incapacidades médicas</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/Configuracion.js" defer></script>
+    <script src="js/Sesion.js" defer></script>
+    <script src="js/ClienteHttp.js" defer></script>
+    <script src="js/componentes/Dom.js" defer></script>
+    <script src="js/componentes/Formato.js" defer></script>
+    <script src="js/componentes/Estado.js" defer></script>
+    <script src="js/componentes/Mensaje.js" defer></script>
+    <script src="js/componentes/Formulario.js" defer></script>
+    <script src="js/api/AuthApi.js" defer></script>
+    <script src="js/api/EmpleadosApi.js" defer></script>
+    <script src="js/api/IncapacidadesApi.js" defer></script>
+    <script src="js/api/SeguimientosApi.js" defer></script>
+    <script src="js/Trazabilidad.js" defer></script>
+    <script src="js/componentes/Menu.js" defer></script>
+    <script src="js/paginas/PaginaFormularioIncapacidad.js" defer></script>
+</head>
+
+<body>
+    <header class="barra" id="barra"></header>
+
+    <main class="contenido">
+        <div class="encabezado-pagina">
+            <div>
+                <h1 id="titulo-pagina">Registrar incapacidad</h1>
+                <p class="descripcion" id="descripcion-pagina">Los días de incapacidad se calculan solos a partir
+                    de las fechas.</p>
+            </div>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <form class="formulario tarjeta oculto" id="formulario" novalidate>
+            <div class="campos">
+                <div class="campo completo">
+                    <label for="empleado_id">Empleado</label>
+                    <select name="empleado_id" id="empleado_id"></select>
+                </div>
+                <div class="campo">
+                    <label for="tipo">Tipo de incapacidad</label>
+                    <select name="tipo" id="tipo"></select>
+                </div>
+                <div class="campo">
+                    <label for="entidad_medica">Entidad médica</label>
+                    <input type="text" name="entidad_medica" id="entidad_medica" maxlength="150">
+                </div>
+                <div class="campo">
+                    <label for="fecha_inicio">Fecha de inicio</label>
+                    <input type="date" name="fecha_inicio" id="fecha_inicio">
+                </div>
+                <div class="campo">
+                    <label for="fecha_fin">Fecha de fin</label>
+                    <input type="date" name="fecha_fin" id="fecha_fin">
+                </div>
+                <div class="campo completo">
+                    <div class="calculo-dias">
+                        <span>Días de incapacidad:</span>
+                        <strong id="dias-texto"></strong>
+                        <span id="dias-tira"></span>
+                    </div>
+                </div>
+                <div class="campo completo">
+                    <label for="diagnostico_general">Diagnóstico general</label>
+                    <textarea name="diagnostico_general" id="diagnostico_general"></textarea>
+                </div>
+                <div class="campo completo">
+                    <label for="observaciones">Observaciones <span class="opcional">(opcional)</span></label>
+                    <textarea name="observaciones" id="observaciones"></textarea>
+                </div>
+                <!-- El estado solo se muestra al editar: una incapacidad nueva siempre queda "registrada" -->
+                <div class="campo oculto" id="campo-estado">
+                    <label for="estado">Estado</label>
+                    <select name="estado" id="estado"></select>
+                </div>
+            </div>
+
+            <div class="pie-formulario">
+                <button type="submit" class="boton" id="guardar">Registrar incapacidad</button>
+                <a class="boton secundario" href="incapacidades.html">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+
+</html>
