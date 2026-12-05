@@ -94,9 +94,10 @@ class PaginaIncapacidades {
 
             return [
                 incapacidad.id,
-                Dom.dosLineas(Formato.nombreCompleto(empleado), documento),
+                // true = el dato de abajo (documento, fecha) nunca se parte en dos renglones
+                Dom.dosLineas(Formato.nombreCompleto(empleado), documento, true),
                 Dom.dosLineas(Formato.tipo(incapacidad.tipo), incapacidad.entidad_medica),
-                Dom.dosLineas(Formato.fecha(incapacidad.fecha_inicio), hasta),
+                Dom.dosLineas(Formato.fecha(incapacidad.fecha_inicio), hasta, true),
                 this.#crearDias(incapacidad),
                 Estado.etiqueta(incapacidad.estado),
                 this.#crearAcciones(incapacidad)
@@ -122,7 +123,7 @@ class PaginaIncapacidades {
         const claseBoton = 'boton secundario pequeno';
 
         const seguimiento = 'seguimiento.html?incapacidad=' + incapacidad.id;
-        acciones.appendChild(Dom.enlace('Seguimiento', seguimiento, claseBoton));
+        acciones.appendChild(Dom.enlace('Seguimiento', seguimiento, 'boton texto pequeno'));
 
         // Una incapacidad finalizada ya no se edita ni se vuelve a finalizar
         if (incapacidad.estado !== 'finalizada') {

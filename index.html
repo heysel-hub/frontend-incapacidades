@@ -18,46 +18,41 @@
 </head>
 
 <body class="pagina-login">
-    <section class="login-presentacion">
-        <div>
-            <span class="marca"><span class="marca-icono"></span>Corporate Solutions</span>
-            <h1>Gestión de incapacidades médicas</h1>
-            <p class="descripcion">Registra las incapacidades de cada empleado, sigue su estado y consulta el
-                historial completo de cada caso.</p>
-        </div>
-
-        <div class="hoja-ejemplo" aria-hidden="true">
-            <span class="dato-principal">Incapacidad por enfermedad general</span>
-            <span class="dato-secundario">1 jun 2026 a 5 jun 2026, 5 días</span>
-            <div class="hoja-pie">
-                <span class="tira-dias aprobada">
-                    <i class="dia"></i><i class="dia"></i><i class="dia"></i><i class="dia"></i><i class="dia"></i>
-                </span>
-                <span class="sello aprobada">Aprobada</span>
+    <div class="login">
+        <section class="login-presentacion">
+            <img class="login-estrella" src="img/estrella.svg" alt="">
+            <div class="login-texto">
+                <p class="bienvenida">Bienvenido/a</p>
+                <h1>Gestión de incapacidades <span class="resaltado">médicas</span></h1>
+                <p class="descripcion">Registra las incapacidades de cada empleado, sigue su estado y consulta el
+                    historial completo de cada caso.</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <main class="login-acceso">
-        <form id="formulario" novalidate>
-            <h2>Iniciar sesión</h2>
-            <p class="descripcion">Entra con tu usuario o con tu correo.</p>
+        <main class="login-acceso">
+            <form id="formulario" novalidate>
+                <h2>Iniciar sesión</h2>
+                <p class="descripcion">Accede a tu cuenta para continuar</p>
 
-            <div id="mensaje"></div>
+                <div id="mensaje"></div>
 
-            <div class="campo">
-                <label for="usuario">Usuario o correo</label>
-                <input type="text" name="usuario" id="usuario" maxlength="150" autocomplete="username" autofocus>
-            </div>
-            <div class="campo">
-                <label for="contrasena">Contraseña</label>
-                <input type="password" name="contrasena" id="contrasena" maxlength="255"
-                    autocomplete="current-password">
-            </div>
+                <div class="campo">
+                    <label class="solo-lectores" for="usuario">Usuario o correo</label>
+                    <input class="con-icono icono-usuario" type="text" name="usuario" id="usuario" maxlength="150"
+                        placeholder="Usuario o correo" autocomplete="username" autofocus>
+                </div>
+                <div class="campo">
+                    <label class="solo-lectores" for="contrasena">Contraseña</label>
+                    <input class="con-icono icono-candado" type="password" name="contrasena" id="contrasena"
+                        maxlength="255" placeholder="Contraseña" autocomplete="current-password">
+                </div>
 
-            <button type="submit" class="boton">Iniciar sesión</button>
-        </form>
-    </main>
+                <button type="submit" class="boton">Iniciar sesión <img class="icono" src="img/iconos/flecha.svg"
+                        alt=""></button>
+                <p class="ayuda">¿Olvidaste tu contraseña? Pídela al administrador del sistema.</p>
+            </form>
+        </main>
+    </div>
 </body>
 
 </html>

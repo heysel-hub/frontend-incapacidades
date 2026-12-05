@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <!-- Marca: un destello partido en cuatro pétalos; tres en lima y uno en lavanda -->
+    <path d="M30 3 C27 17 17 27 3 30 L30 30 Z" fill="#ceda86"/>
+    <path d="M34 3 C37 17 47 27 61 30 L34 30 Z" fill="#b9a8ee"/>
+    <path d="M30 61 C27 47 17 37 3 34 L30 34 Z" fill="#ceda86"/>
+    <path d="M34 61 C37 47 47 37 61 34 L34 34 Z" fill="#ceda86"/>
+</svg>

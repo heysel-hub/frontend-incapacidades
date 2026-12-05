@@ -40,6 +40,12 @@ class PaginaEmpleados {
             ['activo', 'Activo'],
             ['inactivo', 'Inactivo']
         ], 'Todos los estados');
+
+        // Si se llega desde el buscador del panel con ?documento=1000, el filtro ya queda puesto
+        const documento = new URLSearchParams(window.location.search).get('documento');
+        if (documento !== null) {
+            this.#filtros.elements['documento'].value = documento.trim();
+        }
     }
 
     /** Pide los empleados a la API con los filtros escritos: GET /empleados?documento=&area=&estado= */
@@ -63,17 +69,17 @@ class PaginaEmpleados {
         }
 
         const filas = empleados.map((empleado) => [
-            Dom.dosLineas(Formato.nombreCompleto(empleado), empleado.correo),
-            empleado.documento,
+            empleado.id,
+            Dom.dosLineas(Formato.nombreCompleto(empleado), 'Doc. ' + empleado.documento, true),
             Dom.dosLineas(empleado.cargo, empleado.area),
-            empleado.telefono,
+            Dom.dosLineas(empleado.telefono, empleado.correo),
             Formato.fecha(empleado.fecha_ingreso),
             Estado.etiqueta(empleado.estado),
             this.#crearAcciones(empleado)
         ]);
 
         this.#contenedor.appendChild(Dom.tabla(
-            ['Empleado', 'Documento', 'Cargo y área', 'Teléfono', 'Fecha de ingreso', 'Estado', 'Acciones'],
+            ['N.º', 'Empleado', 'Cargo y área', 'Contacto', 'Fecha de ingreso', 'Estado', 'Acciones'],
             filas
         ));
     }

@@ -28,6 +28,7 @@ class PaginaSeguimiento {
         });
         Formulario.limpiarAlCorregir(this.#formulario);
         this.#formulario.addEventListener('submit', (evento) => this.#guardar(evento));
+        document.getElementById('ir-al-formulario').addEventListener('click', () => this.#irAlFormulario());
 
         try {
             const [empleados, incapacidades] = await Promise.all([
@@ -55,6 +56,16 @@ class PaginaSeguimiento {
                 + ', ' + Formato.rango(incapacidad.fecha_inicio, incapacidad.fecha_fin)
         ]);
         Formulario.opciones(this.#selector, opciones, 'Selecciona una incapacidad');
+    }
+
+    /** Botón "Registrar seguimiento" del encabezado: lleva al formulario de la incapacidad elegida. */
+    #irAlFormulario() {
+        if (this.#incapacidad === null) {
+            this.#mensaje.aviso('Primero selecciona una incapacidad de la lista.');
+            this.#selector.focus();
+            return;
+        }
+        this.#formulario.elements['comentario'].focus();     // al recibir el foco, la página baja hasta el campo
     }
 
     #nombreEmpleado(incapacidad) {

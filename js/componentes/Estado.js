@@ -11,7 +11,7 @@ class Estado {
         return Dom.elemento('span', 'estado ' + estado, Formato.estado(estado));
     }
 
-    /** Sello grande, como el de caucho que se le pone a una incapacidad. */
+    /** Sello: el estado en grande, como queda marcado en la ficha de una incapacidad. */
     static sello(estado, grande = false) {
         const clases = 'sello ' + estado + (grande ? ' grande' : '');
         return Dom.elemento('span', clases, Formato.estado(estado));

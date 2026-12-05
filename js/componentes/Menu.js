@@ -1,13 +1,13 @@
 /**
- * BARRA SUPERIOR de las páginas protegidas: marca, menú de módulos, usuario
- * que inició sesión y botón para cerrar sesión.
+ * BARRA LATERAL de las páginas protegidas: logo, menú de módulos con su
+ * icono, usuario que inició sesión y botón para cerrar sesión.
  */
 class Menu {
     static #ENLACES = [
-        { texto: 'Inicio', destino: 'inicio.html' },
-        { texto: 'Empleados', destino: 'empleados.html' },
-        { texto: 'Incapacidades', destino: 'incapacidades.html' },
-        { texto: 'Seguimiento', destino: 'seguimiento.html' }
+        { texto: 'Inicio', destino: 'inicio.html', icono: 'inicio' },
+        { texto: 'Empleados', destino: 'empleados.html', icono: 'empleados' },
+        { texto: 'Incapacidades', destino: 'incapacidades.html', icono: 'incapacidades' },
+        { texto: 'Seguimiento', destino: 'seguimiento.html', icono: 'seguimiento' }
     ];
 
     #authApi = new AuthApi();
@@ -28,10 +28,14 @@ class Menu {
         this.#authApi.sesion().catch(() => {});
     }
 
+    /** El logo, que también sirve para volver al inicio. */
     #crearMarca() {
+        const logo = Dom.elemento('img', 'marca-logo');
+        logo.src = 'img/logo.svg';
+        logo.alt = 'Corporate Solutions: ir al inicio';
+
         const marca = Dom.enlace('', 'inicio.html', 'marca');
-        marca.appendChild(Dom.elemento('span', 'marca-icono'));
-        marca.appendChild(document.createTextNode('Incapacidades'));
+        marca.appendChild(logo);
         return marca;
     }
 
@@ -39,7 +43,9 @@ class Menu {
         const nav = Dom.elemento('nav', 'menu');
         nav.setAttribute('aria-label', 'Módulos');
         for (const enlace of Menu.#ENLACES) {
-            const a = Dom.enlace(enlace.texto, enlace.destino);
+            const a = Dom.enlace('', enlace.destino);
+            a.appendChild(Dom.icono(enlace.icono));
+            a.appendChild(document.createTextNode(enlace.texto));
             if (enlace.destino === paginaActiva) {
                 a.className = 'activo';
                 a.setAttribute('aria-current', 'page');
@@ -49,16 +55,18 @@ class Menu {
         return nav;
     }
 
+    /** Abajo de la barra: quién inició sesión, su rol y el botón para salir. */
     #crearUsuario() {
         const usuario = Sesion.usuario || { nombre: '', rol: '' };
 
-        const datos = Dom.elemento('div', 'usuario-datos');
-        datos.appendChild(Dom.elemento('span', 'usuario-nombre', usuario.nombre));
-        datos.appendChild(Dom.elemento('span', 'usuario-rol', Formato.rol(usuario.rol)));
-
         const caja = Dom.elemento('div', 'usuario');
-        caja.appendChild(datos);
-        caja.appendChild(Dom.boton('Cerrar sesión', 'boton secundario pequeno', () => this.#cerrarSesion()));
+        caja.appendChild(Dom.elemento('span', 'usuario-nombre', usuario.nombre));
+        caja.appendChild(Dom.elemento('span', 'usuario-rol', Formato.rol(usuario.rol)));
+
+        const salir = Dom.boton('', 'salir', () => this.#cerrarSesion());
+        salir.appendChild(Dom.icono('salir'));
+        salir.appendChild(document.createTextNode('Cerrar sesión'));
+        caja.appendChild(salir);
         return caja;
     }
 

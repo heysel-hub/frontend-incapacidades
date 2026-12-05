@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420">
+    <defs>
+        <!-- La forma: cinco brazos gruesos de punta redonda que salen del centro -->
+        <g id="brazos" fill="none" stroke-linecap="round">
+            <path d="M228 200 L262 76"/>
+            <path d="M228 200 L112 112"/>
+            <path d="M228 200 L70 270"/>
+            <path d="M228 200 L250 326"/>
+            <path d="M228 200 L366 190"/>
+        </g>
+        <filter id="suave" filterUnits="userSpaceOnUse" x="-120" y="-120" width="680" height="660">
+            <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="muy-suave" filterUnits="userSpaceOnUse" x="-120" y="-120" width="680" height="660">
+            <feGaussianBlur stdDeviation="16"/>
+        </filter>
+        <mask id="solo-lima" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="420">
+            <use href="#brazos" stroke="#fff" stroke-width="74"/>
+        </mask>
+        <mask id="solo-morada" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="420">
+            <use href="#brazos" stroke="#fff" stroke-width="66" transform="translate(18 42) rotate(36 228 200)"/>
+        </mask>
+    </defs>
+
+    <!-- Sombra en el piso -->
+    <ellipse cx="232" cy="330" rx="150" ry="40" fill="#3b2a78" opacity=".15" filter="url(#muy-suave)"/>
+
+    <!-- Estrella morada, detrás y girada -->
+    <use href="#brazos" stroke="#8468d6" stroke-width="66" transform="translate(18 42) rotate(36 228 200)"/>
+    <g mask="url(#solo-morada)">
+        <use href="#brazos" stroke="#b6a0f4" stroke-width="42" filter="url(#suave)"
+            transform="translate(10 32) rotate(36 228 200)"/>
+    </g>
+
+    <!-- Bolitas claras entre los brazos -->
+    <circle cx="146" cy="226" r="24" fill="#f3f0ea"/>
+    <circle cx="318" cy="140" r="20" fill="#f3f0ea"/>
+    <circle cx="194" cy="112" r="17" fill="#f7f4ef"/>
+
+    <!-- Sombra de la estrella lima sobre lo que tiene debajo -->
+    <use href="#brazos" stroke="#3b2a78" stroke-width="70" opacity=".26" filter="url(#suave)"
+        transform="translate(6 14)"/>
+
+    <!-- Estrella lima: base oscura, luz desplazada arriba a la izquierda y brillo -->
+    <use href="#brazos" stroke="#b3c85c" stroke-width="74"/>
+    <g mask="url(#solo-lima)">
+        <use href="#brazos" stroke="#cfe37f" stroke-width="58" filter="url(#suave)" transform="translate(-7 -9)"/>
+        <use href="#brazos" stroke="#e6f3a8" stroke-width="16" filter="url(#suave)" opacity=".85"
+            transform="translate(-14 -18)"/>
+    </g>
+</svg>

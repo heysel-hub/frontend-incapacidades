@@ -21,16 +21,20 @@
     <script src="js/paginas/PaginaEmpleados.js" defer></script>
 </head>
 
-<body>
-    <header class="barra" id="barra"></header>
+<body class="aplicacion">
+    <aside class="barra" id="barra"></aside>
 
     <main class="contenido">
         <div class="encabezado-pagina">
-            <div>
-                <h1>Empleados</h1>
-                <p class="descripcion">Consulta, registra y actualiza a las personas de la empresa.</p>
+            <div class="titulo-pagina">
+                <span class="insignia"><img class="icono" src="img/iconos/empleados.svg" alt=""></span>
+                <div>
+                    <h1>Empleados</h1>
+                    <p class="descripcion">Consulta, registra y actualiza a las personas de la empresa.</p>
+                </div>
             </div>
-            <a class="boton" href="formulario_empleado.html">Registrar empleado</a>
+            <a class="boton" href="formulario_empleado.html">Registrar empleado <img class="icono"
+                    src="img/iconos/mas.svg" alt=""></a>
         </div>
 
         <div id="mensaje"></div>
@@ -50,8 +54,10 @@
                 <select name="estado" id="filtro-estado"></select>
             </div>
             <div class="filtros-botones">
-                <button type="submit" class="boton">Buscar</button>
-                <button type="button" class="boton secundario" id="limpiar">Limpiar</button>
+                <button type="submit" class="boton oscuro">Buscar <img class="icono" src="img/iconos/buscar.svg"
+                        alt=""></button>
+                <button type="button" class="boton texto" id="limpiar">Limpiar <img class="icono"
+                        src="img/iconos/limpiar.svg" alt=""></button>
             </div>
         </form>
 

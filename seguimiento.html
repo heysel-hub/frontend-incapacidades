@@ -24,15 +24,23 @@
     <script src="js/paginas/PaginaSeguimiento.js" defer></script>
 </head>
 
-<body>
-    <header class="barra" id="barra"></header>
+<body class="aplicacion">
+    <aside class="barra" id="barra"></aside>
 
     <main class="contenido">
         <div class="encabezado-pagina">
-            <div>
-                <h1>Seguimiento</h1>
-                <p class="descripcion">Elige una incapacidad para ver su historial completo y registrar un nuevo
-                    seguimiento.</p>
+            <div class="titulo-pagina">
+                <span class="insignia"><img class="icono" src="img/iconos/seguimiento.svg" alt=""></span>
+                <div>
+                    <h1>Seguimiento</h1>
+                    <p class="descripcion">Consulta el historial completo de una incapacidad y registra un nuevo
+                        seguimiento.</p>
+                </div>
+            </div>
+            <div class="encabezado-acciones">
+                <img class="ilustracion" src="img/ilustracion-carpeta.svg" alt="">
+                <button type="button" class="boton" id="ir-al-formulario">Registrar seguimiento <img class="icono"
+                        src="img/iconos/mas.svg" alt=""></button>
             </div>
         </div>
 

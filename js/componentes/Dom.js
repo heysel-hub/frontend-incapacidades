@@ -34,17 +34,33 @@ class Dom {
         return boton;
     }
 
+    /**
+     * Icono: una imagen SVG de la carpeta img/iconos. El tamaño y el color
+     * se dan en css/style.css con la clase "icono".
+     */
+    static icono(nombre) {
+        const imagen = Dom.elemento('img', 'icono');
+        imagen.src = 'img/iconos/' + nombre + '.svg';
+        imagen.alt = '';       // es decorativo: el texto de al lado ya dice qué es
+        return imagen;
+    }
+
     static opcion(valor, texto) {
         const opcion = Dom.elemento('option', '', texto);
         opcion.value = valor;
         return opcion;
     }
 
-    /** Dos líneas dentro de una celda: el dato principal y uno secundario debajo. */
-    static dosLineas(principal, secundario) {
+    /**
+     * Dos líneas dentro de una celda: el dato principal y uno secundario debajo.
+     * Con fijo = true el secundario nunca se parte en dos renglones (un documento, una fecha).
+     */
+    static dosLineas(principal, secundario, fijo = false) {
+        const claseSecundario = fijo ? 'dato-secundario fijo' : 'dato-secundario';
+
         const fragmento = document.createDocumentFragment();
         fragmento.appendChild(Dom.elemento('span', 'dato-principal', principal));
-        fragmento.appendChild(Dom.elemento('span', 'dato-secundario', secundario));
+        fragmento.appendChild(Dom.elemento('span', claseSecundario, secundario));
         return fragmento;
     }
 

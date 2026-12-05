@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240">
+    <defs>
+        <linearGradient id="morado" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#cbb9fa"/>
+            <stop offset="1" stop-color="#9478e0"/>
+        </linearGradient>
+        <filter id="suave" filterUnits="userSpaceOnUse" x="-60" y="-60" width="540" height="360">
+            <feGaussianBlur stdDeviation="12"/>
+        </filter>
+        <clipPath id="forma">
+            <path d="M0 240 C34 176 112 190 158 146 C204 102 232 44 304 52 C346 57 388 44 420 10 L420 240 Z"/>
+        </clipPath>
+    </defs>
+    <path d="M0 240 C34 176 112 190 158 146 C204 102 232 44 304 52 C346 57 388 44 420 10 L420 240 Z"
+        fill="url(#morado)"/>
+    <g clip-path="url(#forma)">
+        <path d="M60 250 C110 200 190 200 230 150 C262 110 300 90 360 96" fill="none" stroke="#e4dafe"
+            stroke-width="34" stroke-linecap="round" opacity=".55" filter="url(#suave)"/>
+        <path d="M120 244 C150 208 214 212 250 172 C282 136 318 122 372 130 C392 133 410 128 424 118" fill="none"
+            stroke="#2b1c66" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+    </g>
+</svg>

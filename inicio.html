@@ -22,36 +22,71 @@
     <script src="js/paginas/PaginaInicio.js" defer></script>
 </head>
 
-<body>
-    <header class="barra" id="barra"></header>
+<body class="aplicacion">
+    <aside class="barra" id="barra"></aside>
 
     <main class="contenido">
+        <div class="barra-superior">
+            <!-- Buscador: es un formulario GET normal que abre empleados.html?documento=... -->
+            <form class="buscador" action="empleados.html" method="get" role="search">
+                <label class="solo-lectores" for="buscar-documento">Buscar empleado por documento</label>
+                <input class="con-icono icono-buscar" type="search" name="documento" id="buscar-documento"
+                    maxlength="30" placeholder="Buscar empleado por documento">
+            </form>
+            <span class="avatar" id="avatar" aria-hidden="true"></span>
+        </div>
+
         <div class="encabezado-pagina">
             <div>
-                <h1 id="saludo">Inicio</h1>
-                <p class="descripcion" id="fecha-hoy"></p>
+                <h1 id="saludo">Hola</h1>
+                <p class="descripcion">Aquí encontrarás un resumen de la información del sistema.</p>
             </div>
-            <a class="boton" href="formulario_incapacidad.html">Registrar incapacidad</a>
+            <p class="chip-fecha"><img class="icono" src="img/iconos/calendario.svg" alt=""><span
+                    id="fecha-hoy"></span></p>
         </div>
 
         <div id="mensaje"></div>
 
-        <section>
-            <h2 class="titulo-seccion">Incapacidades por estado</h2>
-            <div class="resumen-estados" id="resumen-estados"></div>
-            <p class="cifras" id="cifras"></p>
+        <section class="cifras" aria-label="Resumen del sistema">
+            <a class="cifra lavanda" href="empleados.html">
+                <span class="cifra-icono"><img class="icono" src="img/iconos/maletin.svg" alt=""></span>
+                <strong class="cifra-numero" id="cifra-empleados">0</strong>
+                <span class="cifra-nombre">Empleados</span>
+            </a>
+            <a class="cifra lima" href="incapacidades.html">
+                <span class="cifra-icono"><img class="icono" src="img/iconos/calendario.svg" alt=""></span>
+                <strong class="cifra-numero" id="cifra-activas">0</strong>
+                <span class="cifra-nombre">Incapacidades activas</span>
+            </a>
+            <a class="cifra rosa" href="incapacidades.html?estado=finalizada">
+                <span class="cifra-icono"><img class="icono" src="img/iconos/hecho.svg" alt=""></span>
+                <strong class="cifra-numero" id="cifra-finalizadas">0</strong>
+                <span class="cifra-nombre">Finalizadas</span>
+            </a>
+            <a class="cifra oscura" href="seguimiento.html">
+                <span class="cifra-icono"><img class="icono" src="img/iconos/barras.svg" alt=""></span>
+                <strong class="cifra-numero" id="cifra-seguimiento">0%</strong>
+                <span class="cifra-nombre">Con seguimiento</span>
+            </a>
         </section>
 
-        <div class="columnas seccion">
+        <div class="panel">
             <section class="tarjeta">
-                <h2 class="titulo-seccion">Últimas incapacidades</h2>
-                <ul class="lista" id="ultimas-incapacidades"></ul>
+                <div class="tarjeta-encabezado">
+                    <h2 class="titulo-seccion"><img class="icono" src="img/iconos/pulso.svg" alt="">Actividad
+                        reciente</h2>
+                    <a class="enlace-accion" href="incapacidades.html">Ver todo <img class="icono"
+                            src="img/iconos/flecha-morada.svg" alt=""></a>
+                </div>
+                <ul class="lista" id="actividad"></ul>
             </section>
-            <section class="tarjeta">
-                <h2 class="titulo-seccion">Últimos seguimientos</h2>
-                <ul class="lista" id="ultimos-seguimientos"></ul>
-            </section>
+            <img class="ilustracion" src="img/ilustracion-calendario.svg" alt="">
         </div>
+
+        <section class="seccion">
+            <h2 class="titulo-seccion">Incapacidades por estado</h2>
+            <div class="resumen-estados" id="resumen-estados"></div>
+        </section>
     </main>
 </body>
 

@@ -24,17 +24,20 @@
     <script src="js/paginas/PaginaIncapacidades.js" defer></script>
 </head>
 
-<body>
-    <header class="barra" id="barra"></header>
+<body class="aplicacion">
+    <aside class="barra" id="barra"></aside>
 
     <main class="contenido">
         <div class="encabezado-pagina">
-            <div>
-                <h1>Incapacidades</h1>
-                <p class="descripcion">Registra incapacidades médicas, revisa su estado y finalízalas cuando
-                    terminen.</p>
+            <div class="titulo-pagina">
+                <div>
+                    <h1>Incapacidades</h1>
+                    <p class="descripcion">Registra, revisa y administra las incapacidades médicas de tu
+                        empresa.</p>
+                </div>
             </div>
-            <a class="boton" href="formulario_incapacidad.html">Registrar incapacidad</a>
+            <a class="boton" href="formulario_incapacidad.html">Registrar incapacidad <img class="icono"
+                    src="img/iconos/mas.svg" alt=""></a>
         </div>
 
         <div id="mensaje"></div>
@@ -57,8 +60,10 @@
                 <select name="tipo" id="filtro-tipo"></select>
             </div>
             <div class="filtros-botones">
-                <button type="submit" class="boton">Buscar</button>
-                <button type="button" class="boton secundario" id="limpiar">Limpiar</button>
+                <button type="submit" class="boton oscuro">Buscar <img class="icono" src="img/iconos/buscar.svg"
+                        alt=""></button>
+                <button type="button" class="boton texto" id="limpiar">Limpiar <img class="icono"
+                        src="img/iconos/limpiar.svg" alt=""></button>
             </div>
         </form>
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+    <defs>
+        <linearGradient id="morado" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ac92f1"/>
+            <stop offset="1" stop-color="#7d61d0"/>
+        </linearGradient>
+        <filter id="suave" filterUnits="userSpaceOnUse" x="-60" y="-60" width="680" height="520">
+            <feGaussianBlur stdDeviation="14"/>
+        </filter>
+        <clipPath id="forma">
+            <path d="M0 66 C74 34 152 58 192 128 C232 198 222 262 302 300 C384 338 474 322 548 400 L0 400 Z"/>
+        </clipPath>
+    </defs>
+    <path d="M0 66 C74 34 152 58 192 128 C232 198 222 262 302 300 C384 338 474 322 548 400 L0 400 Z"
+        fill="url(#morado)"/>
+    <g clip-path="url(#forma)">
+        <!-- Luces y sombras suaves para que la mancha no se vea plana -->
+        <path d="M-20 120 C60 90 130 120 160 190 C190 260 240 300 330 330" fill="none" stroke="#c9b6fb"
+            stroke-width="46" stroke-linecap="round" opacity=".55" filter="url(#suave)"/>
+        <path d="M-20 300 C80 290 150 330 210 420" fill="none" stroke="#6247b8" stroke-width="60"
+            stroke-linecap="round" opacity=".35" filter="url(#suave)"/>
+        <!-- Línea fina de contorno -->
+        <path d="M0 212 C62 196 112 222 138 270 C164 318 214 350 286 364 C338 374 372 384 392 404" fill="none"
+            stroke="#2b1c66" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    </g>
+</svg>

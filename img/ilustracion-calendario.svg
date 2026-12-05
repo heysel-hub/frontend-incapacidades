@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 250">
+    <!-- Destellos lima arriba a la derecha -->
+    <g fill="none" stroke="#ceda86" stroke-width="12" stroke-linecap="round">
+        <path d="M188 22 L184 44"/>
+        <path d="M226 38 L210 56"/>
+        <path d="M244 76 L222 82"/>
+    </g>
+
+    <!-- Calendario inclinado -->
+    <g transform="rotate(8 120 140)" stroke="#1a1730" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Grosor lateral, en lavanda -->
+        <rect x="38" y="62" width="168" height="170" rx="22" fill="#a48cf0"/>
+        <!-- Hoja -->
+        <rect x="26" y="52" width="168" height="170" rx="22" fill="#f5efe6"/>
+        <!-- Franja superior lima -->
+        <path d="M26 96 L26 74 A22 22 0 0 1 48 52 L172 52 A22 22 0 0 1 194 74 L194 96 Z" fill="#ceda86"/>
+        <!-- Argollas -->
+        <g fill="#e6dcfb">
+            <rect x="56" y="34" width="20" height="38" rx="10"/>
+            <rect x="100" y="34" width="20" height="38" rx="10"/>
+            <rect x="144" y="34" width="20" height="38" rx="10"/>
+        </g>
+        <!-- Casillas -->
+        <rect x="48" y="116" width="26" height="26" rx="7" fill="#f5efe6"/>
+        <rect x="48" y="160" width="26" height="26" rx="7" fill="#ceda86"/>
+        <rect x="152" y="124" width="24" height="24" rx="7" fill="#ceda86"/>
+        <!-- Casilla grande con el visto bueno -->
+        <rect x="88" y="116" width="54" height="78" rx="16" fill="#fbf8f3"/>
+        <path d="M98 150 L112 166 L138 132" fill="none" stroke-width="8"/>
+    </g>
+</svg>

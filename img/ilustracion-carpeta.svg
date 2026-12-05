@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230">
+    <defs>
+        <linearGradient id="frente" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c9b8fa"/>
+            <stop offset="1" stop-color="#a188ee"/>
+        </linearGradient>
+        <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9b82ea"/>
+            <stop offset="1" stop-color="#7f64d6"/>
+        </linearGradient>
+        <linearGradient id="corazon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8468d8"/>
+            <stop offset="1" stop-color="#9c84ea"/>
+        </linearGradient>
+        <filter id="sombra" filterUnits="userSpaceOnUse" x="-40" y="-40" width="340" height="320">
+            <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="brillo" filterUnits="userSpaceOnUse" x="-40" y="-40" width="340" height="320">
+            <feGaussianBlur stdDeviation="5"/>
+        </filter>
+    </defs>
+
+    <!-- Destellos lima -->
+    <g fill="none" stroke="#c6d87a" stroke-width="13" stroke-linecap="round">
+        <path d="M192 14 L188 36"/>
+        <path d="M228 32 L212 52"/>
+        <path d="M246 72 L222 78"/>
+    </g>
+
+    <g transform="rotate(-4 120 130)">
+        <!-- Sombra en el piso -->
+        <ellipse cx="124" cy="208" rx="88" ry="14" fill="#3b2a78" opacity=".2" filter="url(#sombra)"/>
+        <!-- Parte de atrás con la pestaña -->
+        <path d="M34 78 A16 16 0 0 1 50 62 L92 62 C102 62 106 76 118 76 L178 76 A16 16 0 0 1 194 92 L194 186
+            A16 16 0 0 1 178 202 L50 202 A16 16 0 0 1 34 186 Z" fill="url(#fondo)"/>
+        <!-- Hoja que se asoma -->
+        <rect x="52" y="84" width="130" height="80" rx="10" fill="#f3eefe"/>
+        <!-- Frente de la carpeta -->
+        <path d="M44 114 A16 16 0 0 1 60 98 L190 98 A16 16 0 0 1 206 114 L206 188 A16 16 0 0 1 190 204 L60 204
+            A16 16 0 0 1 44 188 Z" fill="url(#frente)"/>
+        <!-- Brillo en el borde de arriba del frente -->
+        <path d="M62 104 L188 104" fill="none" stroke="#e7defe" stroke-width="5" stroke-linecap="round"
+            opacity=".9" filter="url(#brillo)"/>
+        <!-- Corazón -->
+        <path d="M125 174 C104 160 100 148 104 140 C108 132 120 132 125 142 C130 132 142 132 146 140
+            C150 148 146 160 125 174 Z" fill="url(#corazon)"/>
+    </g>
+</svg>
